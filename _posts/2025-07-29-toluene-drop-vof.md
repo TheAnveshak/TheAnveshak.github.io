@@ -105,9 +105,9 @@ Drop volume is conserved to within 0.12 % on every mesh. The initial staircase s
 
 ### 3.2 Flow fields
 
-![Velocity magnitude around the drop on M1, M2 and M3, at t = 0.1 s (top) and t = 0.6 s (bottom)](/images/drop_U.png)
+![Azimuthal vorticity around the drop on M1, M2 and M3, at t = 0.1 s (top) and t = 0.6 s (bottom)](/images/drop_vorticity.png)
 
-*Figure 3. Velocity magnitude.*
+*Figure 3. Azimuthal vorticity \\(\omega_z\\), ±800 1/s on every panel.*
 
 
 ![Pressure p_rgh around the drop on M1, M2 and M3, at t = 0.1 s (top) and t = 0.6 s (bottom)](/images/drop_prgh.png)
