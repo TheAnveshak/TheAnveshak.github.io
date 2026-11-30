@@ -1,5 +1,5 @@
 ---
-title: "A Toluene Drop: Converged Is a Claim"
+title: "A Toluene Drop"
 date: 2025-07-29
 permalink: /posts/2025/07/toluene-drop-vof/
 excerpt: A 2 mm toluene drop rising through water in a narrow tube, simulated with VOF in OpenFOAM on three meshes. The drop behaves; the mesh study does not.
@@ -9,9 +9,7 @@ tags:
   - openfoam
 ---
 
-Liquid-liquid extraction columns are sized on drop rise velocity. It sets the residence time, the holdup and, through internal circulation, how fast solute crosses the interface. Khadamkar, Patwardhan and Mathpati (2017) simulated single toluene and n-butanol drops rising in confined water columns and showed how much a wall slows them down. I wanted to reproduce one of their cases on a laptop with open-source tools, and to see how far I could trust the number that came out.
-
-Short answer: the drop behaves exactly as the physics says it should. The mesh study does not.
+Liquid-liquid extraction columns are sized on drop rise velocity. It sets the residence time, the holdup and, through internal circulation, how fast solute crosses the interface. Khadamkar, Patwardhan and Mathpati (2017) simulated single toluene and n-butanol drops rising in confined water columns and showed how much a wall slows them down. I wanted to reproduce one of their cases on a laptop with open-source tools, as a part of my internship.
 
 ---
 
@@ -27,8 +25,6 @@ $$\partial_t(\rho\mathbf{u}) + \nabla\cdot(\rho\mathbf{u}\mathbf{u}) = -\nabla p
 
 with \\(\rho\\) and \\(\mu\\) weighted by \\(\alpha\\). The third term in the \\(\alpha\\) equation is an artificial compression flux that keeps the interface sharp (Klostermann et al., 2013). The last term in the momentum equation is surface tension as a body force (Brackbill et al., 1992).
 
-The dimensionless groups decide most of the outcome before anything is computed:
-
 | Group | Value | Consequence |
 |---|---|---|
 | \\(Eo = \Delta\rho g d_p^2/\sigma\\) | 0.15 | surface tension dominates: near-spherical drop |
@@ -37,7 +33,7 @@ The dimensionless groups decide most of the outcome before anything is computed:
 | \\(Re_t\\) (computed) | 160–190 | laminar, steady wake, straight-line rise |
 | \\(We_t\\) (computed) | 0.29–0.40 | inertia cannot deform it either |
 
-A drop this small rises straight, so the flow is axisymmetric. That allows a 2D wedge instead of Khadamkar's 3D domain, with one catch: the wedge makes the container a round tube, whereas theirs is a square duct of the same width. A planar 2D model, as in the Hysing et al. (2009) benchmark, would have been cheaper still. It would also have turned the drop into an infinite cylinder, and its rise velocity could never be compared with a sphere's.
+A drop this small rises straight, so the flow is axisymmetric. That allows a 2D wedge instead of Khadamkar's 3D domain, with one catch: the wedge makes the container a round tube, whereas theirs is a square duct of the same width. A planar 2D model, as in the Hysing et al. (2009) benchmark, would have been cheaper still.
 
 ---
 
