@@ -1,5 +1,5 @@
 ---
-title: "A Toluene Drop"
+title: "A Toluene Drop: CFD simulation"
 date: 2025-07-29
 permalink: /posts/2025/07/toluene-drop-vof/
 excerpt: A 2 mm toluene drop rising through water in a narrow tube, simulated with VOF in OpenFOAM on three meshes. The drop behaves; the mesh study does not.
