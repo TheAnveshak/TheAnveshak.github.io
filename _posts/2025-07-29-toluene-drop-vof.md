@@ -139,23 +139,13 @@ These three meshes do not establish mesh independence. The agreement of M3 with 
 Three effects can make a coarse mesh rise too fast. The present runs do not separate them.
 
 1. **Boundary layer.** At \\(Re \approx 170\\) the outer boundary layer is about \\(d_p\,Re^{-1/2} \approx 0.15\\) mm thick: 3 cells at 40 CPD, 6 at 80. Under-resolving it underestimates the shear stress and the drag.
-2. **Interface thickness.** Algebraic VOF spreads the interface over 3–4 cells (Klostermann et al.). On a coarse mesh this band is a larger fraction of the drop, and the density and viscosity jumps and the surface-tension force are spread with it. Khadamkar used coupled level-set/VOF with geometric reconstruction, which keeps the interface sharper. This may be why their grid study converges and this one does not.
+2. **Interface thickness.** Algebraic VOF spreads the interface over 3-4 cells (Klostermann et al.). On a coarse mesh this band is a larger fraction of the drop, and the density and viscosity jumps and the surface-tension force are spread with it. Khadamkar used coupled level-set/VOF with geometric reconstruction, which keeps the interface sharper. This may be why their grid study converges and this one does not.
 3. **Time step.** \\(\Delta t\\) decreased with the mesh because the capillary limit scales as \\(\Delta x^{3/2}\\), so spatial and temporal errors changed together. The temporal error is expected to be small at Courant numbers below 0.03, but this was not tested.
 
 The difference from Khadamkar (65.1 mm/s) has two sources acting in opposite directions. A square duct has 27 % more flow area than a round tube of the same width, which would make their drop rise faster. Their interface method is sharper, which the mesh trend suggests lowers \\(V_t\\). The second appears to dominate.
 
 The runs establish that the drop stays spherical, rises in a straight line, reaches steady state by 0.2–0.3 s and conserves volume to 0.12 %. Confinement reduces the velocity to about 0.65 of the unbounded value, close to the correlation. The terminal velocity itself is not established to better than about 10 %.
 
----
-
-## 5. Further Work
-
-- A fourth mesh, 113 cells per diameter (638,000 cells). If the M3 to M4 difference is below 7.4 mm/s, Richardson extrapolation becomes applicable.
-- Fixed \\(\Delta t\\) on M1 and M2, equal to M3's, to separate temporal from spatial error.
-- A wide tube (\\(\lambda \approx 0.1\\)) on the finest affordable mesh, to compare with the unbounded 109.4 mm/s without wall effects.
-- Geometric interface reconstruction (`PLIC`/`MPLIC` in OpenFOAM) on M1, the closest match to Khadamkar's method. If M1 then moves toward M3, the interface treatment is the main error.
-
-On present results, \\(V_t \le 71\\) mm/s.
 
 ---
 
