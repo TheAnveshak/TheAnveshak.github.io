@@ -39,14 +39,39 @@ A drop this small rises straight, so the flow is axisymmetric. That allows a 2D 
 
 ## 2. Setup
 
-OpenFOAM-9, `interFoam`. The numerical settings follow Klostermann et al. (Table I): `limitedLinearV 1` for momentum, `interfaceCompression vanLeer 1` for \\(\alpha\\), one \\(\alpha\\) corrector with two sub-cycles, PISO with three pressure correctors, and the momentum predictor on.
+OpenFOAM-9 (`interFoam`) on Kubuntu 24.04.5 LTS, on a laptop with an Intel Core i5-10300H (4 cores, 8 threads) and 32 GB RAM. Runs were parallel with Open MPI: 4 processes, one per physical core, with the domain split by Scotch decomposition.
+
+Discretisation follows Klostermann et al. (Table I):
+
+| Term | Scheme | Order |
+|---|---|---|
+| \\(\partial_t\\) | Euler implicit | 1 |
+| Gradients | Gauss linear | 2 |
+| \\(\nabla\cdot(\rho\mathbf{u}\mathbf{u})\\) | `limitedLinearV 1` | 2, 1 near steep gradients |
+| \\(\nabla\cdot(\alpha\mathbf{u})\\) | `vanLeer` | 2, 1 at the interface |
+| \\(\nabla\cdot(\alpha(1-\alpha)\mathbf{u}_r)\\) | `interfaceCompression`, \\(c_\alpha = 1\\) | – |
+| Viscous terms, Laplacians | Gauss linear corrected | 2 |
+
+Both convection schemes are TVD. The face value is a blend of a second-order interpolation and first-order upwind, weighted by a limiter \\(\psi(r)\\), where \\(r\\) is the ratio of consecutive gradients. In smooth regions \\(\psi = 1\\) and the scheme is second order. Near a jump \\(\psi \to 0\\) and it reverts to upwind, which prevents over- and undershoots at the cost of local numerical diffusion. `limitedLinearV 1` uses \\(\psi = \max[0, \min(2r, 1)]\\), with one limiter for all velocity components, taken along the direction of steepest change. `vanLeer` uses \\(\psi = (r+|r|)/(1+|r|)\\) and is the usual choice for a bounded scalar such as \\(\alpha\\).
+
+TVD advection alone smears \\(\alpha\\) over time. The compression term adds a flux normal to the interface, of speed \\(c_\alpha|\mathbf{u}|\\), which acts only where \\(0 < \alpha < 1\\). The MULES limiter keeps \\(\alpha\\) in \\([0, 1]\\). Euler time stepping is first order but bounded, and its error is small here because \\(\Delta t\\) is set by the capillary limit, well below the convective one.
+
+Each time step solves \\(\alpha\\) (one corrector, two sub-cycles, semi-implicit MULES), updates \\(\rho\\) and \\(\mu\\), solves momentum once and corrects pressure three times (PISO).
+
+| Equation | Solver | Tolerance |
+|---|---|---|
+| \\(p_{rgh}\\) | GAMG, DIC smoother | \\(10^{-7}\\), relTol 0.01 (0 on the final corrector) |
+| \\(\mathbf{u}\\) | smoothSolver, symmetric Gauss–Seidel | \\(10^{-7}\\) |
+| \\(\alpha\\) | smoothSolver, symmetric Gauss–Seidel | \\(10^{-8}\\) |
+
+The pressure equation is elliptic and has a density jump at the interface, so it gets multigrid. The momentum and \\(\alpha\\) equations are diagonally dominant at these time steps and converge in one or two sweeps.
 
 Two limits set the time step:
 
 - **Convective (Hirt and Nichols):** the interface may not cross more than a fraction of a cell per step, so `maxCo 0.25`.
 - **Capillary (Khadamkar eq. 15):** \\(\Delta t < \sqrt{(\rho_c+\rho_d)\Delta x^3/(4\pi\sigma)}\\), which is \\(2.3\times10^{-5}\\) s at 40 cells per diameter.
 
-The capillary limit is the binding one by an order of magnitude: the Courant number never exceeded 0.03. So \\(\Delta t\\) was capped at roughly 0.43 of the capillary limit on every mesh.
+The capillary limit is the binding one; the Courant number stayed below 0.03. \\(\Delta t\\) was capped at about 0.43 of the capillary limit on every mesh.
 
 | Mesh | Cells per \\(d_p\\) | Cells | \\(\Delta t_{max}\\) (s) | Wall time (4 cores) |
 |---|---|---|---|---|
@@ -54,7 +79,7 @@ The capillary limit is the binding one by an order of magnitude: the Courant num
 | M2 | 56 | 156,800 | \\(6.0\times10^{-6}\\) | 53 h for 1 s |
 | M3 | 80 | 320,000 | \\(3.5\times10^{-6}\\) | 107 h for 0.65 s |
 
-The meshes refine by a constant ratio of \\(\sqrt 2\\). The drop's terminal velocity is the \\(\alpha\\)-weighted volume average of \\(u_y\\) over the toluene, the same definition as the Hysing et al. benchmark.
+The meshes refine by a constant ratio of \\(\sqrt 2\\). The terminal velocity is the \\(\alpha\\)-weighted volume average of \\(u_y\\) over the toluene, as in the Hysing et al. benchmark.
 
 ---
 
@@ -64,7 +89,7 @@ The meshes refine by a constant ratio of \\(\sqrt 2\\). The drop's terminal velo
 
 ![Rise velocity of the drop on three meshes](/images/drop_vt_history.png)
 
-On every mesh the drop accelerates for about 0.2 s and then holds a constant velocity. That velocity is defined to within 0.03 mm/s once \\(t > 0.5\\) s. The plateau is real; its height is not settled:
+On every mesh the drop accelerates for about 0.2 s and then rises at constant velocity, steady to within 0.03 mm/s after \\(t = 0.5\\) s.
 
 | Mesh | \\(V_t\\) (mm/s) | \\(Re_t\\) | \\(C_D\\) | \\(t_{95}\\) (s) | Drop volume drift |
 |---|---|---|---|---|---|
@@ -74,9 +99,9 @@ On every mesh the drop accelerates for about 0.2 s and then holds a constant vel
 | Clift wall factor, round tube | 71.0 | – | 0.70 | – | – |
 | Khadamkar et al., 3D square duct, 40 CPD | 65.1 | 146 | 0.83 | – | – |
 
-\\(V_t\\) is averaged over \\(0.5 \le t \le 0.6\\) s. At terminal velocity buoyancy balances drag, so \\(C_D = 4\Delta\rho g d_p/(3\rho_c V_t^2)\\). The Clift value is the unbounded velocity Khadamkar report (109.4 mm/s) multiplied by the round-tube wall factor \\((1-\lambda^2)^{3/2} = 0.65\\), which holds for \\(Re > 100\\) (Clift et al., 1978; Khadamkar eq. 5).
+\\(V_t\\) is averaged over \\(0.5 \le t \le 0.6\\) s. At terminal velocity buoyancy balances drag, so \\(C_D = 4\Delta\rho g d_p/(3\rho_c V_t^2)\\). The Clift value is Khadamkar's unbounded velocity (109.4 mm/s) times the round-tube wall factor \\((1-\lambda^2)^{3/2} = 0.65\\), valid for \\(Re > 100\\) (Clift et al., 1978; Khadamkar eq. 5).
 
-Mass is conserved to better than 0.2 % on every mesh, the property the VOF formulation was built for. The initial staircase sphere carries a volume error of +1.6 %, +0.4 % and −0.03 % on M1–M3. That shifts the diameter by at most 0.5 % and \\(V_t\\) by under 1 mm/s, an order of magnitude below the mesh trend.
+Drop volume is conserved to within 0.12 % on every mesh. The initial staircase sphere has a volume error of +1.6 %, +0.4 % and −0.03 % on M1–M3. This changes the diameter by at most 0.5 % and \\(V_t\\) by less than 1 mm/s.
 
 ### 3.2 Flow fields
 
@@ -90,44 +115,38 @@ Mass is conserved to better than 0.2 % on every mesh, the property the VOF formu
 
 ![Terminal velocity against cell size](/images/drop_mesh_study.png)
 
-This is the result that matters. Refining from 40 to 80 cells per diameter lowers \\(V_t\\) by 16 %, and the steps do not shrink: 5.8 mm/s from M1 to M2, then 7.4 mm/s from M2 to M3. A solution in its asymptotic range shows the opposite, with successive differences decreasing roughly as \\(r^{-p}\\).
+Refining from 40 to 80 cells per diameter lowers \\(V_t\\) by 16 %. The differences grow with refinement: 5.8 mm/s from M1 to M2, 7.4 mm/s from M2 to M3. In the asymptotic range they would decrease.
 
-The grid convergence index of Celik et al. (2008) makes this formal. The convergence ratio \\(R = \varepsilon_{21}/\varepsilon_{32} = 1.28\\) is greater than 1, which is the divergent case. Richardson extrapolation then returns an apparent order of 0.5 and an "extrapolated" velocity of 34 mm/s. That is not a result; it is the method telling you it does not apply.
+By the grid convergence index procedure of Celik et al. (2008), the convergence ratio \\(R = \varepsilon_{21}/\varepsilon_{32} = 1.28\\) is greater than 1, which is the divergent case. Richardson extrapolation is not valid here; it gives an apparent order of 0.5 and an extrapolated velocity of 34 mm/s.
 
-For comparison, Khadamkar's own grid study moves only 3 % between 20 and 40 cells per diameter (67.2 → 65.1 mm/s).
+Khadamkar's grid study changes by 3 % between 20 and 40 cells per diameter (67.2 → 65.1 mm/s).
 
-**These three meshes do not establish mesh independence.** The M3 value landing on the Clift correlation (71.1 against 71.0) is, on present evidence, a coincidence: the trend has not stopped there.
+These three meshes do not establish mesh independence. The agreement of M3 with the Clift correlation (71.1 against 71.0) cannot be taken as convergence while the trend continues.
 
 ---
 
 ## 4. Discussion
 
-Three effects can make a coarse mesh rise too fast, and the runs so far cannot separate them:
+Three effects can make a coarse mesh rise too fast. The present runs do not separate them.
 
-1. **Boundary layer.** At \\(Re \approx 170\\), the outer boundary layer is about \\(d_p\,Re^{-1/2} \approx 0.15\\) mm thick: 3 cells at 40 CPD, 6 at 80. Too few cells across it underestimate the shear, and so the drag.
-2. **Interface thickness.** Algebraic VOF spreads the interface over 3–4 cells (Klostermann et al.). On a coarse mesh that band is a larger fraction of the drop, and the density and viscosity jumps and the surface-tension force are spread with it. Khadamkar's coupled level-set/VOF with geometric reconstruction keeps the interface sharper. That is a plausible reason their grid study converges and this one does not.
-3. **Time step.** \\(\Delta t\\) shrank with the mesh because the capillary limit scales as \\(\Delta x^{3/2}\\), so spatial and temporal error changed together. Both should be small at Courant numbers of 0.03, but "should be" is not a check.
+1. **Boundary layer.** At \\(Re \approx 170\\) the outer boundary layer is about \\(d_p\,Re^{-1/2} \approx 0.15\\) mm thick: 3 cells at 40 CPD, 6 at 80. Under-resolving it underestimates the shear stress and the drag.
+2. **Interface thickness.** Algebraic VOF spreads the interface over 3–4 cells (Klostermann et al.). On a coarse mesh this band is a larger fraction of the drop, and the density and viscosity jumps and the surface-tension force are spread with it. Khadamkar used coupled level-set/VOF with geometric reconstruction, which keeps the interface sharper. This may be why their grid study converges and this one does not.
+3. **Time step.** \\(\Delta t\\) decreased with the mesh because the capillary limit scales as \\(\Delta x^{3/2}\\), so spatial and temporal errors changed together. The temporal error is expected to be small at Courant numbers below 0.03, but this was not tested.
 
-The gap to Khadamkar (65.1 mm/s) has two sources, and they pull in opposite directions. Their duct is square: the corners add 27 % more flow area than a round tube of the same width, which should let their drop rise *faster* than mine. Their method also resolves the interface more sharply. The mesh trend suggests the second matters more.
+The difference from Khadamkar (65.1 mm/s) has two sources acting in opposite directions. A square duct has 27 % more flow area than a round tube of the same width, which would make their drop rise faster. Their interface method is sharper, which the mesh trend suggests lowers \\(V_t\\). The second appears to dominate.
 
-What the runs do establish:
-
-- the drop stays a sphere, rises in a straight line and reaches steady state by 0.2–0.3 s;
-- mass is conserved to 0.1 %;
-- confinement reduces the velocity by a factor of about 0.65 relative to the unbounded drop, close to the correlation.
-
-What they do not establish is the terminal velocity to better than about 10 %.
+The runs establish that the drop stays spherical, rises in a straight line, reaches steady state by 0.2–0.3 s and conserves volume to 0.12 %. Confinement reduces the velocity to about 0.65 of the unbounded value, close to the correlation. The terminal velocity itself is not established to better than about 10 %.
 
 ---
 
-## 5. What Would Settle It
+## 5. Further Work
 
-- **A fourth mesh**, 113 cells per diameter (638,000 cells). If the step from M3 to it is smaller than 7.4 mm/s, the sequence is turning over and a Richardson estimate becomes meaningful.
-- **Fixed \\(\Delta t\\)** on M1 and M2, set to M3's value, to separate temporal from spatial error.
-- **A wide tube** (\\(\lambda \approx 0.1\\)) on the finest affordable mesh. That checks the drag law against the unbounded 109.4 mm/s with the wall taken out of the question.
-- **Geometric interface reconstruction** (`PLIC`/`MPLIC` in OpenFOAM) on M1, the closest match to Khadamkar's method. If M1 then moves toward the M3 value, it is the interface, not the boundary layer.
+- A fourth mesh, 113 cells per diameter (638,000 cells). If the M3 to M4 difference is below 7.4 mm/s, Richardson extrapolation becomes applicable.
+- Fixed \\(\Delta t\\) on M1 and M2, equal to M3's, to separate temporal from spatial error.
+- A wide tube (\\(\lambda \approx 0.1\\)) on the finest affordable mesh, to compare with the unbounded 109.4 mm/s without wall effects.
+- Geometric interface reconstruction (`PLIC`/`MPLIC` in OpenFOAM) on M1, the closest match to Khadamkar's method. If M1 then moves toward M3, the interface treatment is the main error.
 
-Until then, the honest number is \\(V_t \le 71\\) mm/s, still falling.
+On present results, \\(V_t \le 71\\) mm/s.
 
 ---
 
