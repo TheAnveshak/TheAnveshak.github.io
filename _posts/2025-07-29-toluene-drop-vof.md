@@ -52,7 +52,8 @@ Discretisation follows Klostermann et al. (Table I):
 | \\(\nabla\cdot(\alpha(1-\alpha)\mathbf{u}_r)\\) | `interfaceCompression`, \\(c_\alpha = 1\\) | – |
 | Viscous terms, Laplacians | Gauss linear corrected | 2 |
 
-Both convection schemes are TVD. The face value is a blend of a second-order interpolation and first-order upwind, weighted by a limiter \\(\psi(r)\\), where \\(r\\) is the ratio of consecutive gradients. In smooth regions \\(\psi = 1\\) and the scheme is second order. Near a jump \\(\psi \to 0\\) and it reverts to upwind, which prevents over- and undershoots at the cost of local numerical diffusion. `limitedLinearV 1` uses \\(\psi = \max[0, \min(2r, 1)]\\), with one limiter for all velocity components, taken along the direction of steepest change. `vanLeer` uses \\(\psi = (r+|r|)/(1+|r|)\\) and is the usual choice for a bounded scalar such as \\(\alpha\\).
+
+Both convection schemes are TVD. The face value is a blend of a second-order interpolation and first-order upwind, weighted by a limiter \\(\psi(r)\\), where \\(r\\) is the ratio of consecutive gradients. In smooth regions \\(\psi = 1\\) and the scheme is second order. Near a jump \\(\psi \to 0\\) and it reverts to upwind, which prevents over- and undershoots at the cost of local numerical diffusion. `limitedLinearV 1` uses \\(\psi = \max[0, \min(2r, 1)]\\), with one limiter for all velocity components, taken along the direction of steepest change. `vanLeer` uses \\(\psi = (r+\ver r\vert)/(1+\vert r\vert)\\) and is the usual choice for a bounded scalar such as \\(\alpha\\).
 
 TVD advection alone smears \\(\alpha\\) over time. The compression term adds a flux normal to the interface, of speed \\(c_\alpha|\mathbf{u}|\\), which acts only where \\(0 < \alpha < 1\\). The MULES limiter keeps \\(\alpha\\) in \\([0, 1]\\). Euler time stepping is first order but bounded, and its error is small here because \\(\Delta t\\) is set by the capillary limit, well below the convective one.
 
