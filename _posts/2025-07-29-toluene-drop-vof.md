@@ -52,10 +52,9 @@ Discretisation follows Klostermann et al. (Table I):
 | \\(\nabla\cdot(\alpha(1-\alpha)\mathbf{u}_r)\\) | `interfaceCompression`, \\(c_\alpha = 1\\) | – |
 | Viscous terms, Laplacians | Gauss linear corrected | 2 |
 
+Both convection schemes are TVD. The face value is a blend of a second-order interpolation and first-order upwind, weighted by a limiter \\(\psi(r)\\), where \\(r\\) is the ratio of consecutive gradients. In smooth regions \\(\psi = 1\\) and the scheme is second order. Near a jump \\(\psi \to 0\\) and it reverts to upwind, which prevents over- and undershoots at the cost of local numerical diffusion. `limitedLinearV 1` uses \\(\psi = \max[0, \min(2r, 1)]\\), with one limiter for all velocity components, taken along the direction of steepest change. `vanLeer` uses \\(\psi = (r+|r|)/(1+|r|)\\) and is the usual choice for a bounded scalar such as \\(\alpha\\).
 
-Both convection schemes are TVD. The face value is a blend of a second-order interpolation and first-order upwind, weighted by a limiter \\(\psi(r)\\), where \\(r\\) is the ratio of consecutive gradients. In smooth regions \\(\psi = 1\\) and the scheme is second order. Near a jump \\(\psi \to 0\\) and it reverts to upwind, which prevents over- and undershoots at the cost of local numerical diffusion. `limitedLinearV 1` uses \\(\psi = \max[0, \min(2r, 1)]\\), with one limiter for all velocity components, taken along the direction of steepest change. `vanLeer` uses \\(\psi = (r+\ver r\vert)/(1+\vert r\vert)\\) and is the usual choice for a bounded scalar such as \\(\alpha\\).
-
-TVD advection alone smears \\(\alpha\\) over time. The compression term adds a flux normal to the interface, of speed \\(c_\alpha\vert\mathbf{u}\vert\\), which acts only where \\(0 < \alpha < 1\\). The MULES limiter keeps \\(\alpha\\) in \\([0, 1]\\). Euler time stepping is first order but bounded, and its error is small here because \\(\Delta t\\) is set by the capillary limit, well below the convective one.
+TVD advection alone smears \\(\alpha\\) over time. The compression term adds a flux normal to the interface, of speed \\(c_\alpha|\mathbf{u}|\\), which acts only where \\(0 < \alpha < 1\\). The MULES limiter keeps \\(\alpha\\) in \\([0, 1]\\). Euler time stepping is first order but bounded, and its error is small here because \\(\Delta t\\) is set by the capillary limit, well below the convective one.
 
 Each time step solves \\(\alpha\\) (one corrector, two sub-cycles, semi-implicit MULES), updates \\(\rho\\) and \\(\mu\\), solves momentum once and corrects pressure three times (PISO).
 
@@ -106,11 +105,23 @@ Drop volume is conserved to within 0.12 % on every mesh. The initial staircase s
 
 ### 3.2 Flow fields
 
-<!-- FIGURE 3: velocity magnitude, M1 | M2 | M3, top row t = 0.1 s, bottom row t = 0.6 s -->
-<!-- FIGURE 4: p_rgh, same layout -->
-<!-- FIGURE 5: streamlines in the drop frame, t = 0.6 s, M1 | M2 | M3 -->
+![Velocity magnitude around the drop on M1, M2 and M3, at t = 0.1 s (top) and t = 0.6 s (bottom)](/images/drop_U.png)
 
-*[Figures 3–5 and their discussion go here once the ParaView frames are in.]*
+*Figure 3. Velocity magnitude, lab frame, 0–0.2 m/s on every panel. Columns M1 | M2 | M3, rows t = 0.1 and 0.6 s. Black line: \\(\alpha = 0.5\\). Each frame is centred on the drop, 3 mm below to 5 mm above, wall to wall.*
+
+*[Discussion of Figure 3.]*
+
+![Pressure p_rgh around the drop on M1, M2 and M3, at t = 0.1 s (top) and t = 0.6 s (bottom)](/images/drop_prgh.png)
+
+*Figure 4. \\(p_{rgh}\\), −60 to 10 Pa on every panel, same layout as Figure 3.*
+
+*[Discussion of Figure 4.]*
+
+![Streamlines in the drop frame on M1, M2 and M3 at t = 0.6 s](/images/drop_streamlines.png)
+
+*Figure 5. Streamlines of \\(\mathbf{u} - V_t\,\hat{\mathbf{j}}\\) at t = 0.6 s, with \\(V_t\\) = 84.2, 78.5 and 71.1 mm/s on M1–M3. Seeded on a line across the drop centre.*
+
+*[Discussion of Figure 5: internal circulation and wake.]*
 
 ### 3.3 Mesh study
 
