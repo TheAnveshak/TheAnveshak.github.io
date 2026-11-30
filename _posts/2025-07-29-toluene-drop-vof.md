@@ -107,21 +107,18 @@ Drop volume is conserved to within 0.12 % on every mesh. The initial staircase s
 
 ![Velocity magnitude around the drop on M1, M2 and M3, at t = 0.1 s (top) and t = 0.6 s (bottom)](/images/drop_U.png)
 
-*Figure 3. Velocity magnitude, lab frame, 0–0.2 m/s on every panel. Columns M1 | M2 | M3, rows t = 0.1 and 0.6 s. Black line: \\(\alpha = 0.5\\). Each frame is centred on the drop, 3 mm below to 5 mm above, wall to wall.*
+*Figure 3. Velocity magnitude.*
 
-*[Discussion of Figure 3.]*
 
 ![Pressure p_rgh around the drop on M1, M2 and M3, at t = 0.1 s (top) and t = 0.6 s (bottom)](/images/drop_prgh.png)
 
-*Figure 4. \\(p_{rgh}\\), −60 to 10 Pa on every panel, same layout as Figure 3.*
+*Figure 4. \\(p_{rgh}\\).*
 
-*[Discussion of Figure 4.]*
 
 ![Streamlines in the drop frame on M1, M2 and M3 at t = 0.6 s](/images/drop_streamlines.png)
 
-*Figure 5. Streamlines of \\(\mathbf{u} - V_t\,\hat{\mathbf{j}}\\) at t = 0.6 s, with \\(V_t\\) = 84.2, 78.5 and 71.1 mm/s on M1–M3. Seeded on a line across the drop centre.*
+*Figure 5. Streamlines of \\(\mathbf{u} - V_t\,\hat{\mathbf{j}}\\) at t = 0.6 s.*
 
-*[Discussion of Figure 5: internal circulation and wake.]*
 
 ### 3.3 Mesh study
 
@@ -131,7 +128,7 @@ Refining from 40 to 80 cells per diameter lowers \\(V_t\\) by 16 %. The differen
 
 By the grid convergence index procedure of Celik et al. (2008), the convergence ratio \\(R = \varepsilon_{21}/\varepsilon_{32} = 1.28\\) is greater than 1, which is the divergent case. Richardson extrapolation is not valid here; it gives an apparent order of 0.5 and an extrapolated velocity of 34 mm/s.
 
-Khadamkar's grid study changes by 3 % between 20 and 40 cells per diameter (67.2 → 65.1 mm/s).
+Khadamkar's grid study changes by 3 % between 20 and 40 cells per diameter (67.2 \\(\to\\) 65.1 mm/s).
 
 These three meshes do not establish mesh independence. The agreement of M3 with the Clift correlation (71.1 against 71.0) cannot be taken as convergence while the trend continues.
 
