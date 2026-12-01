@@ -1,7 +1,7 @@
 ---
 title: "Designing Vortex Codathon: Making Simple Problems Uncomfortable"
 date: 2026-01-08
-permalink: /posts/2026/01/vortex-codathon/
+permalink: /posts/2026/01/vortex-codathon-r1/
 excerpt: An architectural breakdown of the few problems designed for Vortex 13.0 -- removing a few of the usual conveniences, making simple computations strangely unpleasant, and eventually arriving at process control, game theory, elliptic curves, and particle dynamics.
 tags:
   - algorithmic-design
