@@ -10,11 +10,11 @@
 (function () {
   var cv = document.querySelector(".ff"), ctx = cv.getContext("2d");
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var W, H, dpr, L, b, rc, U, Uv, G, ps, t = 0, colour, alpha, run = true;
+  var W, H, dpr, L, b, rc, U, Uv, G, ps, t = 0, colour, alpha, width = 1.1, run = true;
 
   function pick() {
     var dark = document.documentElement.getAttribute("data-theme") === "dark";
-    colour = dark ? "127,214,230" : "24,96,120"; alpha = dark ? 0.32 : 0.42;
+    colour = dark ? "127,214,230" : "14,74,96"; alpha = dark ? 0.32 : 0.5; width = dark ? 1.1 : 1.3;
   }
 
   function size() {
@@ -63,7 +63,7 @@
     ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = "source-over";
     ctx.strokeStyle = "rgba(" + colour + "," + alpha + ")";
-    ctx.lineWidth = 1.1;
+    ctx.lineWidth = width;
     ctx.beginPath();
     for (var i = 0; i < ps.length; i++) {
       var p = ps[i], a = vel(p.x, p.y, v);

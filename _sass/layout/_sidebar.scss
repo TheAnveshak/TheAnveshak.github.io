@@ -156,13 +156,14 @@
   img {
     max-width: 175px;
     // border-radius: 50%;
-     border-radius: 8px;
+     border-radius: 14px;
      aspect-ratio: 4 / 5;
     object-fit: cover;
 
     @include breakpoint($large) {
       padding: 5px;
       border: 1px solid var(--global-border-color);
+      border-radius: 14px;
     }
   }
 }
