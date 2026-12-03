@@ -13,7 +13,7 @@
   line: math
   title: "Inside finite fields"
   where: "Cryptography, with Prof. Vikram Aithal"
-  note: "Two semesters on RSA, Diffie–Hellman, ElGamal and elliptic curves, plus an original encoding scheme built on Hamming codes."
+  note: "Spent ~9 months on finite fields, rings and number theory, building up to coding RSA and ECC. Grateful to Vikram sir for the mentoring and the long debates; he shaped how I ask questions and how far I follow them. Kudos to Prathamesh and Abi for the company, the arguments, the code, and the encryption scheme we built from scratch together."
   link: /posts/2026/01/vortex-codathon/
   link_text: "Where it resurfaced"
 
@@ -21,7 +21,7 @@
   line: cfd
   title: "Multiphase CFD"
   where: "ICT Mumbai, with Prof. Ashwin W. Patwardhan"
-  note: "Spent 7 months studying fluid mechanics and CFD from books and trying it hands-on in OpenFOAM. Looking back and connecting the dots it looks easy now; it was not, but I was there to enjoy it. Chinmay and Adwait sir mentored me through it, and AWP sir was patient with me."
+  note: "Spent 7 months studying fluid mechanics and CFD from books and trying it handson in openfoam. Looking back and connecting the dots it looks easy now; it was not, but I was there to enjoy it. Chinmay and Adwait mentored me through it, and AWP sir was patient with me."
   image: /images/drop_streamlines.png
   link: /posts/2025/07/toluene-drop-vof/
   link_text: "The toluene drop"
