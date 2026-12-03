@@ -13,7 +13,7 @@
   line: math
   title: "Inside finite fields"
   where: "Cryptography, with Prof. Vikram Aithal"
-  note: "Spent ~9 months on finite fields, rings and number theory, building up to coding RSA and ECC. Grateful to Vikram sir for the mentoring and the long debates; he shaped how I ask questions and how far I follow them. Kudos to Prathamesh and Abi for the company, the arguments, the code, and the encryption scheme we built from scratch together."
+  note: "2 sems of finite fields, rings, number theory. ended up coding RSA and ECC. Vikram sir taught me to ask better questions, mostly by not letting me get away with bad ones (though there is nothing such as bad question). Prathamesh and Abi were there for all of it, the arguing, the coding, and we even built our own encryption scheme"
   link: /posts/2026/01/vortex-codathon/
   link_text: "Where it resurfaced"
 
