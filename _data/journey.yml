@@ -35,20 +35,20 @@
 - when: "2024"   # check this date
   kind: flagship
   line: math
-  title: "cryptography"
+  title: "Cryptography"
   where: "with Prof. Vikram Aithal"
   lines:
     - "2 sems of finite fields, rings, number theory; coded RSA and ECC from scratch"
     - "cookedup our own encryption scheme with Prathamesh and Abi (the arguing was the best part)"
     - "Vikram sir taught me to ask better questions, mostly by not letting me stop at the first one"
   link: /posts/2026/01/vortex-codathon/
-  link_text: "where it resurfaced"
+  link_text: "resurfaced in codathon"
 
 - when: "Dec 2024 – jul 2025"
   kind: flagship
   line: cfd
-  title: "multiphase cfd"
-  where: "ict mumbai, with Prof. Ashwin W. Patwardhan"
+  title: "multiphase CFD"
+  where: "ICT mumbai, with Prof. Ashwin Patwardhan"
   lines:
     - "7 months of studying fluid mechanics and numerical methods from books first. looks easy looking back; it was not, but i was there to enjoy it"
     - "mentored by Chinmay and Adwait; AWP sir was patient with me throughout ;)"
@@ -76,7 +76,7 @@
   title: "Research thesis"
   where: "with Prof. Ganapati D. Yadav"
   lines:
-    - "Co2 -> light olefins, one-pot bifunctional catalysis"
+    - "CO2 -> light olefins, one-pot bifunctional catalysis"
     - "showered with wisdom by the one and only GDY"
 
 - when: "sept 2025 – now"
@@ -99,7 +99,7 @@
 
 - when: "Jan 2026"
   line: math
-  title: "vortex codathon"
+  title: "Vortex codathon"
   where: "problem setter"
   lines:
     - "wrote the problems"
@@ -110,7 +110,7 @@
 - when: "Jan 2026"
   line: cfd
   title: "gas-inducing impeller"
-  where: "tinkerer's lab, ict mumbai"
+  where: "tinkerer's lab, ICT mumbai"
   lines:
     - "1st of 7"
     - "92 mm, literature -> cad -> 3d print; 1.8x the runner-up's mass-transfer-to-power efficiency"
@@ -121,7 +121,7 @@
 - when: "sem 6"
   kind: course
   line: cfd
-  title: "multiphase reactor engineering"
+  title: "Multiphase reactor engineering"
   where: "Prof. JB Joshi"
   lines:
   - "learned the genesis of the correlations from JBJ himself, then why they hold from fundamentals. Rare to get both from the source."
@@ -136,13 +136,23 @@
     - "surveying and rtying out different overlapping decomposition techniques for dense graphs - like recycle coupled processes"
     - "compared with our new method, Cooperative and noncooperative methods - CMPC and decentralized MPC"
 
-- when: "aug 2026"
+- when: "2026"
   line: cfd
   title: "seminar"
-  where: "countercurrent liquid–liquid contactors, with Prof. V. H. Dalvi"
+  where: "countercurrent liquid–liquid contactors, with Prof. VH Dalvi"
   lines:
     - "drop size, holdup, slip, flooding across five column types, all through one lens: local energy dissipation"
     - "met Dalvi sir every week and survived his questions; came out reading papers very differently"
+
+- when: "2026 – 2027"   # check this date
+  kind: flagship
+  line: chem
+  title: "home paper"
+  where: "plant design, vitamin B12, with Prof. CS Mathpati"
+  lines:
+    - "a 20 TPA plant for cyanocobalamin: fed-batch fermentation of P. denitrificans, 38 fermenters in a staggered train"
+    - "Mathpati sir walked me through the basics and the nuances: practical thinking, and how engineering decisions actually get made"
+    - "talked to a lot of wonderful people along the way, most of whom knew things no textbook does"
 
 - when: "now"
   line: control
