@@ -7,8 +7,10 @@ author_profile: true
 
 {% include base_path %}
 
+<p class="jr-intro">The route so far: each stop is a place I worked or something I built, coloured by the line it belongs to. Tap a line to follow it.</p>
+
+{% include journey.html %}
 
 {% for post in site.portfolio %}
   {% include archive-single.html %}
 {% endfor %}
-

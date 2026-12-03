@@ -1,0 +1,89 @@
+# Portfolio route map. Oldest first; the last stop with now: true pulses.
+# line: chem | cfd | ml | control | math   (sets the colour of that stretch)
+
+- when: "Aug 2023"
+  line: chem
+  title: "Joined ICT Mumbai"
+  where: "B.Chem.E with Research, minor in AI & ML"
+  note: "Where the route starts: transport phenomena, thermodynamics, and a growing suspicion that the maths underneath was the interesting part."
+  link: /cv/
+  link_text: "CV"
+
+- when: "2024"   # check this date
+  line: math
+  title: "Inside finite fields"
+  where: "Cryptography, with Prof. Vikram Aithal"
+  note: "Two semesters on RSA, Diffie–Hellman, ElGamal and elliptic curves, plus an original encoding scheme built on Hamming codes."
+  link: /posts/2026/01/vortex-codathon/
+  link_text: "Where it resurfaced"
+
+- when: "Dec 2024 – Jul 2025"
+  line: cfd
+  title: "Multiphase CFD"
+  where: "ICT Mumbai, with Prof. Ashwin W. Patwardhan"
+  note: "Turbulence, VOF and OpenFOAM. A 2 mm toluene drop rising through water on three meshes; the drop behaved, the mesh study did not."
+  image: /images/drop_streamlines.png
+  link: /posts/2025/07/toluene-drop-vof/
+  link_text: "The toluene drop"
+
+- when: "Sept 2025 – now"
+  line: ml
+  title: "Adaptive neural surrogates"
+  where: "ICT Mumbai, with Dr. Shailesh Kumar & Prof. Ajit Kumar"
+  note: "Error-driven adaptive sampling for NN surrogates, PINNs that recover Navier–Stokes parameters, and pseudo-inverse Newton steps taken directly on the learned landscape."
+
+- when: "Oct 2025"
+  line: ml
+  title: "iGEM Gold, Paris"
+  where: "Team ICT-Mumbai, modelling"
+  note: "Translated and implemented the Belov et al. DSB-repair model in Python for the team's project. Gold at the Grand Jamboree."
+
+- when: "Jan 2026"
+  line: math
+  title: "Designing Vortex Codathon"
+  where: "Vortex 13.0, ICT Mumbai"
+  note: "Wrote the problems: process control, game theory, elliptic curves and particle dynamics, with the usual conveniences removed."
+  link: /posts/2026/01/vortex-codathon-r1/
+  link_text: "Round 1 & 2 notes"
+
+- when: "Jan 2026"
+  line: cfd
+  title: "Gas-inducing impeller, 1st place"
+  where: "Tinkerer's Lab, ICT Mumbai"
+  note: "A 92 mm impeller from literature to 3D print. Gas induction at 368 rpm and 1.8× the runner-up's mass-transfer-to-power efficiency."
+  image: /images/GIC_git/main_impeller_45.jpeg
+  link: /posts/2026/03/gas-inducing-impeller-design/
+  link_text: "Building it"
+
+- when: "Mar 2026"
+  line: chem
+  title: "GATE 2026"
+  where: "AIR 76 in Chemical Engineering, AIR 370 in Engineering Sciences"
+  note: "Among 14,070 chemical engineering candidates."
+
+- when: "May 2026 – now"
+  line: control
+  title: "Fault-tolerant distributed MPC"
+  where: "IIT Bombay, with Prof. Sujit Jogwar"
+  note: "Overlapping graph decomposition of integrated plants. Cooperative DMPC within 1.5% of centralized cost; reassigning a failed controller's variables cut post-failure ISE about 7×."
+
+- when: "Aug 2026"
+  line: cfd
+  title: "Seminar: countercurrent L–L contactors"
+  where: "B.Chem.E seminar"
+  note: "Drop size, holdup, slip and flooding across five column types, read through one lens: local energy dissipation."
+
+- when: "2026 – 2027"   # check this date
+  line: chem
+  title: "Thesis: CO₂ to light olefins"
+  where: "With Prof. Ganapati D. Yadav"
+  note: "One-pot bifunctional catalysis for valorizing CO₂."
+
+- when: "Now"
+  line: control
+  now: true
+  title: "Next stop: a PhD"
+  where: "Process systems · fluid mechanics · scientific ML"
+  note: "Looking for problems where the mathematics has to be taken seriously."
+  link: /cv/
+  link_text: "Full CV"

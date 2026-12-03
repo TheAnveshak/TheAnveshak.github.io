@@ -1,0 +1,84 @@
+{% assign lines = "chem:Chemical engineering,cfd:Fluids & CFD,ml:Scientific ML,control:Process control,math:Mathematics" | split: "," %}
+<section class="jr">
+  <div class="jr__legend" role="group" aria-label="Filter by line">
+    <button class="jr__chip is-on" data-line="all">All lines</button>
+    {% for l in lines %}{% assign kv = l | split: ":" %}
+    <button class="jr__chip jr--{{ kv[0] }}" data-line="{{ kv[0] }}"><i></i>{{ kv[1] }}</button>
+    {% endfor %}
+  </div>
+
+  <ol class="jr__map">
+    {% for s in site.data.journey %}
+    <li class="jr__stop jr--{{ s.line }}{% if s.now %} jr__stop--now{% endif %}" data-line="{{ s.line }}">
+      <span class="jr__when">{{ s.when }}</span>
+      <span class="jr__dot" aria-hidden="true"></span>
+      <div class="jr__card">
+        <h3 class="jr__title">{{ s.title }}</h3>
+        {% if s.where %}<p class="jr__where">{{ s.where }}</p>{% endif %}
+        {% if s.note %}<p class="jr__note">{{ s.note }}</p>{% endif %}
+        {% if s.image %}<img class="jr__img" src="{{ s.image | relative_url }}" alt="{{ s.title }}" loading="lazy">{% endif %}
+        {% if s.link %}<a class="jr__link" href="{{ s.link | relative_url }}">{{ s.link_text | default: "More" }} &rarr;</a>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<style>
+  .jr { --chem:#2e9e5b; --cfd:#2f80c8; --ml:#8a4fd6; --control:#e07b24; --math:#c49a1a; --rail:6px; }
+  html[data-theme="dark"] .jr { --chem:#4cc47f; --cfd:#5aa7ef; --ml:#b48cf2; --control:#f2994a; --math:#e3bd45; }
+  .jr--chem { --c: var(--chem); } .jr--cfd { --c: var(--cfd); } .jr--ml { --c: var(--ml); }
+  .jr--control { --c: var(--control); } .jr--math { --c: var(--math); }
+
+  .jr__legend { display:flex; flex-wrap:wrap; gap:.45em; margin:0 0 2em; }
+  .jr__chip { font:inherit; font-size:.72em; padding:.35em .8em; border-radius:999px; cursor:pointer;
+    border:1px solid var(--global-border-color); background:transparent; color:var(--global-text-color);
+    display:inline-flex; align-items:center; gap:.45em; transition:background .2s, border-color .2s; }
+  .jr__chip i { width:.75em; height:.75em; border-radius:50%; background:var(--c); }
+  .jr__chip.is-on { border-color:var(--c, var(--global-text-color)); background:color-mix(in srgb, var(--c, #888) 14%, transparent); }
+
+  .jr__map { list-style:none; margin:0; padding:0; }
+  .jr__stop { position:relative; display:grid; grid-template-columns:8.5em 34px 1fr; padding-bottom:1.6em;
+    transition:opacity .25s; }
+  .jr__stop::before { content:""; position:absolute; left:calc(8.5em + 17px - var(--rail)/2); top:.55em; bottom:-.55em;
+    width:var(--rail); background:var(--c); border-radius:3px; }
+  .jr__stop:last-child::before { display:none; }
+  .jr__when { font-size:.72em; text-align:right; padding:.2em .9em 0 0; color:var(--global-text-color-light, #888);
+    font-variant-numeric:tabular-nums; line-height:1.4; }
+  .jr__dot { position:relative; z-index:1; justify-self:center; margin-top:.15em; width:18px; height:18px; border-radius:50%;
+    background:var(--global-bg-color); border:4px solid var(--c); box-sizing:border-box; }
+  .jr__stop--now .jr__dot { background:var(--c); }
+  .jr__stop--now .jr__dot::after { content:""; position:absolute; inset:-6px; border-radius:50%; border:2px solid var(--c);
+    animation:jr-ping 2s ease-out infinite; }
+  @keyframes jr-ping { from { transform:scale(.6); opacity:1 } to { transform:scale(1.6); opacity:0 } }
+
+  .jr__card { padding-left:.4em; }
+  .jr__title { margin:0; font-size:1em; line-height:1.35; }
+  .jr__where { margin:.15em 0 0; font-size:.75em; color:var(--c); font-weight:600; }
+  .jr__note { margin:.35em 0 0; font-size:.8em; line-height:1.55; }
+  .jr__img { display:block; margin-top:.6em; max-width:min(100%, 300px); max-height:150px; object-fit:cover; border-radius:6px; }
+  .jr__link { display:inline-block; margin-top:.4em; font-size:.75em; }
+  .jr__stop.is-dim { opacity:.22; }
+
+  @media (max-width:600px) {
+    .jr__stop { grid-template-columns:28px 1fr; }
+    .jr__stop::before { left:calc(14px - var(--rail)/2); }
+    .jr__when { grid-column:2; grid-row:1; text-align:left; padding:0 0 .2em .4em; }
+    .jr__dot { grid-column:1; grid-row:1; }
+    .jr__card { grid-column:2; }
+  }
+  @media (prefers-reduced-motion:reduce) { .jr__stop--now .jr__dot::after { animation:none; } }
+</style>
+
+<script>
+(function () {
+  var chips = document.querySelectorAll(".jr__chip"), stops = document.querySelectorAll(".jr__stop");
+  chips.forEach(function (c) {
+    c.addEventListener("click", function () {
+      var line = c.dataset.line;
+      chips.forEach(function (o) { o.classList.toggle("is-on", o === c); });
+      stops.forEach(function (s) { s.classList.toggle("is-dim", line !== "all" && s.dataset.line !== line); });
+    });
+  });
+})();
+</script>
