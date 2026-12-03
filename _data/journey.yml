@@ -21,7 +21,7 @@
   line: cfd
   title: "Multiphase CFD"
   where: "ICT Mumbai, with Prof. Ashwin W. Patwardhan"
-  note: "Turbulence, VOF and OpenFOAM. A 2 mm toluene drop rising through water on three meshes; the drop behaved, the mesh study did not."
+  note: "Spent 7 months studying fluid mechanics and CFD from books and trying it hands-on in OpenFOAM. It was harder than it looked. Chinmay and Adwait sir mentored me through it, and AWP sir was patient with me."
   image: /images/drop_streamlines.png
   link: /posts/2025/07/toluene-drop-vof/
   link_text: "The toluene drop"
