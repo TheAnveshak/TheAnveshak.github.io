@@ -1,17 +1,10 @@
-# Portfolio route map. Oldest first; the last stop with now: true pulses.
-# line:  chem | cfd | ml | control | math   (colour of that stretch)
-# kind:  flagship -> big tinted card (degree, minor, research)
-#        course   -> small indented stop
-#        (none)   -> normal milestone
-# lines: one short line each, shown as separate lines
-
 - when: "2023 – 2027"
   kind: flagship
   line: chem
-  title: "JOined ICT mumbai"
+  title: "Joined ICT Mumbai"
   where: "BChemEngg"
   lines:
-    - "received selfless mentorship from Prof Dalvi, Patwardhan, Mathpati and Yadav"
+    - "received selfless mentorship from Prof VH Dalvi, AW Patwardhan, CS Mathpati and GD Yadav"
     - "AIR 76 in GATE Chem Engg, AIR 370 in Engg Sci, three nptel silvers, etc."
   link: /cv/
   link_text: "cv"
@@ -20,7 +13,7 @@
   kind: flagship
   line: ml
   title: "ICT Mumbai"
-  where: "minor, ai & ml"
+  where: "Minor, Ai&ML"
   lines:
     - "the minor was the excuse; mostly maths that wasn't on any syllabus"
     - "more selfless mentorship, especially from prof Ajit Kumar, Aithal and Bhowmick"
@@ -28,16 +21,16 @@
 - when: "sem 3 & 5"
   kind: course
   line: chem
-  title: "thermodynamics, chem engg thermodynamics"
+  title: "Thermodynamics, chem engg thermodynamics"
   where: "Prof AWPatwardhan"
   note: "phase properties -> separations -> modelling them. thanks to him no (/reduced) black boxes; towards next stop - stats thermo."
 
 - when: "sem 3"
   kind: course
   line: math
-  title: "optimization techniques (pg)"
-  where: "Prof. Ajit Kumar"
-  note: "a pg course, taken in sem 3. direct search to newton, quasi-newton, lps. mostly it gave me the language: 'optimal' and 'efficient' are hollow words until you say over what, in which space, under which constraints. how i talk engineering got polished here."
+  title: "optimization techniques"
+  where: "Prof Ajit Kumar"
+  note: "took the pg course early. direct search to quasi-newton to dynamics & lps. Walked in with adjectives, walked out with constraints and ruined casual conversation about 'good designs' forever."
 
 - when: "2024"   # check this date
   kind: flagship
@@ -45,21 +38,20 @@
   title: "cryptography"
   where: "with Prof. Vikram Aithal"
   lines:
-    - "2 sems of finite fields, rings, number theory; coded rsa and ecc from scratch"
-    - "built our own encryption scheme with Prathamesh and Abi (the arguing was the best part)"
+    - "2 sems of finite fields, rings, number theory; coded RSA and ECC from scratch"
+    - "cookedup our own encryption scheme with Prathamesh and Abi (the arguing was the best part)"
     - "Vikram sir taught me to ask better questions, mostly by not letting me stop at the first one"
   link: /posts/2026/01/vortex-codathon/
   link_text: "where it resurfaced"
 
-- when: "dec 2024 – jul 2025"
+- when: "Dec 2024 – jul 2025"
   kind: flagship
   line: cfd
   title: "multiphase cfd"
   where: "ict mumbai, with Prof. Ashwin W. Patwardhan"
   lines:
-    - "simulated a toluene drop rising through water with vof in openfoam, on a laptop"
-    - "7 months of fluid mechanics from books first. looks easy looking back; it was not, but i was there to enjoy it"
-    - "mentored by Chinmay and Adwait; AWP sir was patient throughout"
+    - "7 months of studying fluid mechanics and numerical methods from books first. looks easy looking back; it was not, but i was there to enjoy it"
+    - "mentored by Chinmay and Adwait; AWP sir was patient with me throughout ;)"
   image: /images/drop_streamlines.png
   link: /posts/2025/07/toluene-drop-vof/
   link_text: "a toluene drop"
@@ -68,50 +60,60 @@
   kind: course
   line: control
   title: "process control"
-  where: "Prof. V. G. Gaikar"
-  note: "laplace domain, poles, stability, zn, feedforward, ratio, decoupling. rigorous. why dmpc later felt familiar."
+  where: "Prof. VG Gaikar"
+  note: "laplace domain, poles, stability, ZN, feedforward, ratio, decoupling. rigorous. why dmpc later felt familiar."
 
 - when: "sem 4 & 6"
   kind: course
   line: chem
   title: "biochemical engg, chemical process development"
-  where: "Prof. V. G. Gaikar"
+  where: "Prof. VG Gaikar"
   note: "all of chem engg compressed into two courses, kinetics to multiphase reactor design."
+
+- when: "2026 – 2027"   # check this date
+  kind: flagship
+  line: chem
+  title: "Research thesis"
+  where: "with Prof. Ganapati D. Yadav"
+  lines:
+    - "Co2 -> light olefins, one-pot bifunctional catalysis"
+    - "showered with wisdom by the one and only GDY"
 
 - when: "sept 2025 – now"
   kind: flagship
   line: ml
   title: "neural surrogates & inverse optimization"
-  where: "ict mumbai, with Dr. Shailesh Kumar & Prof. Ajit Kumar"
+  where: "ICT mumbai, with Dr. Shailesh Kumar & Prof. Ajit Kumar"
   lines:
-    - "nn surrogates that sample where they're wrong"
-    - "pinns that recover navier–stokes parameters; newton steps taken on the learned landscape itself"
+    - "came straight out of optimization techniques; Ajit sir offered it to me and has been patient with it since"
+    - "teach a network the plant, then steer the plant through the network: ml-based predictive control, built from the ground up"
+    - "Dhavall's newton trick, my pseudo-inverse; Shailesh sir's IP to begin with"
 
-- when: "oct 2025"
+- when: "Oct 2025"
   line: ml
-  title: "igem, paris"
-  where: "team ict-mumbai, modelling"
+  title: "iGem, Paris"
+  where: "team ICT-mumbai, modelling"
   lines:
     - "team gold at the grand jamboree"
-    - "i did the modelling: Belov et al.'s dsb-repair model, in python"
+    - "I (along with Arjun) did the modelling: Belov et al.'s dsb-repair model, in python"
 
-- when: "jan 2026"
+- when: "Jan 2026"
   line: math
   title: "vortex codathon"
   where: "problem setter"
   lines:
     - "wrote the problems"
-    - "banned the libraries in round 1, allowed all of them in round 2 (harder)"
+    - "banned the libraries and builtin operators in round 1, allowed all of them in round 2 (harder)"
   link: /posts/2026/01/vortex-codathon-r1/
   link_text: "notes"
 
-- when: "jan 2026"
+- when: "Jan 2026"
   line: cfd
   title: "gas-inducing impeller"
   where: "tinkerer's lab, ict mumbai"
   lines:
     - "1st of 7"
-    - "92 mm, literature → cad → 3d print; 1.8× the runner-up's mass-transfer-to-power efficiency"
+    - "92 mm, literature -> cad -> 3d print; 1.8x the runner-up's mass-transfer-to-power efficiency"
   image: /images/GIC_git/main_impeller_45.jpeg
   link: /posts/2026/03/gas-inducing-impeller-design/
   link_text: "building it"
@@ -120,32 +122,27 @@
   kind: course
   line: cfd
   title: "multiphase reactor engineering"
-  where: "Prof. J. B. Joshi"
-  note: "every correlation taken apart: where it came from, then whether the fundamentals agree."
+  where: "Prof. JB Joshi"
+  lines:
+  - "learned the genesis of the correlations from JBJ himself, then why they hold from fundamentals. Rare to get both from the source."
+  - "learnt concentration of mind and that we know nothing. (his words to begin with)"
 
-- when: "may 2026 – now"
+- when: "May 2026 – now"
   kind: flagship
   line: control
-  title: "iit bombay"
-  where: "fault-tolerant distributed mpc, with Prof. Sujit Jogwar"
+  title: "IIT Bombay"
+  where: "Fault-tolerant distributed MPC, with Prof. Sujit Jogwar"
   lines:
-    - "split integrated plants into overlapping communities so controllers can cover for each other"
-    - "cooperative dmpc within 1.5% of centralized; ~7× lower ise after a controller dies"
+    - "surveying and rtying out different overlapping decomposition techniques for dense graphs - like recycle coupled processes"
+    - "compared with our new method, Cooperative and noncooperative methods - CMPC and decentralized MPC"
 
 - when: "aug 2026"
   line: cfd
   title: "seminar"
-  where: "countercurrent liquid–liquid contactors"
+  where: "countercurrent liquid–liquid contactors, with Prof. V. H. Dalvi"
   lines:
     - "drop size, holdup, slip, flooding across five column types, all through one lens: local energy dissipation"
-
-- when: "2026 – 2027"   # check this date
-  kind: flagship
-  line: chem
-  title: "thesis"
-  where: "with Prof. Ganapati D. Yadav"
-  lines:
-    - "co₂ → light olefins, one-pot bifunctional catalysis"
+    - "met Dalvi sir every week and survived his questions; came out reading papers very differently"
 
 - when: "now"
   line: control
@@ -153,6 +150,6 @@
   title: "next: phd"
   where: "process systems · fluid mechanics · scientific ml"
   lines:
-    - "somewhere the maths has to be taken seriously"
+    - "Applications are out. Will update this line, hopefully soon, hopefully smugly"
   link: /cv/
   link_text: "full cv"
