@@ -17,7 +17,7 @@ Much of my work so far has moved between CFD, distributed control, scientific ma
 Most of the time, a pen, some paper, and a terminal are enough to keep me occupied.
 
 <div class="gh-snake">
-  <p class="gh-snake__caption">The past year on <a href="https://github.com/TheAnveshak">GitHub</a></p>
+  <p class="gh-snake__caption">Snake fed by my last 18 months on <a href="https://github.com/TheAnveshak">GitHub</a></p>
   <img class="gh-snake__light" src="https://raw.githubusercontent.com/TheAnveshak/TheAnveshak.github.io/output/github-snake.svg" alt="Snake eating my GitHub contribution graph" loading="lazy">
   <img class="gh-snake__dark" src="https://raw.githubusercontent.com/TheAnveshak/TheAnveshak.github.io/output/github-snake-dark.svg" alt="Snake eating my GitHub contribution graph" loading="lazy">
 </div>
