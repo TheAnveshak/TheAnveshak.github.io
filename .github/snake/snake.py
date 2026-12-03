@@ -12,7 +12,7 @@ STEP = CS + GAP
 
 PALETTES = {
     "": dict(empty="#ebedf0", levels=["#9be9a8", "#40c463", "#30a14e", "#216e39"], snake="#7b2cbf", text="#57606a"),
-    "-dark": dict(empty="#161b22", levels=["#0e4429", "#006d32", "#26a641", "#39d353"], snake="#c77dff", text="#8b949e"),
+    "-dark": dict(empty="rgba(255,255,255,0.07)", levels=["#1f6f43", "#2ea043", "#3fb950", "#7ee787"], snake="#d2a8ff", text="#aab4be"),
 }
 
 QUERY = """query($login:String!,$from:DateTime!,$to:DateTime!){user(login:$login){
@@ -119,7 +119,7 @@ def render(cells, origin, pal):
     css.append(f".g,.f{{animation-duration:{T:.2f}s;animation-iteration-count:infinite;animation-timing-function:linear}}")
     body = []
 
-    w, h = 2 * PAD + ncols * STEP, TOP + 7 * STEP + PAD
+    w, h = 2 * PAD + ncols * STEP, TOP + 7 * STEP + 22
     body.append(f'<text x="{PAD}" y="16" class="t" font-size="13" font-weight="600">{total:,} contributions since {origin + timedelta(min(7 * c[0] + c[1] for c in cells)):%B %Y}</text>')
     seen = None
     for col in range(ncols):
@@ -135,8 +135,16 @@ def render(cells, origin, pal):
         p = 100 * eat_at[c] / (n - 1)
         css.append(f"@keyframes e{k}{{0%,{p:.3f}%{{opacity:1}}{p + 0.01:.3f}%,100%{{opacity:0}}}}.e{k}{{animation-name:e{k}}}")
         body.append(f'<rect x="{x}" y="{y}" width="{CS}" height="{CS}" rx="2" fill="{pal["levels"][lv[c]]}" class="f e{k}"/>')
+    by, bw, bx = TOP + 7 * STEP + 8, ncols * STEP - GAP, PAD
+    body.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="6" rx="3" fill="{pal["empty"]}"/>')
+    for k, (st, c) in enumerate(eaten):
+        cw = bw * cells[c] / max(total, 1)
+        p = 100 * st / (n - 1)
+        css.append(f"@keyframes a{k}{{0%,{p:.3f}%{{opacity:0}}{p + 0.01:.3f}%,100%{{opacity:1}}}}.a{k}{{animation-name:a{k}}}")
+        body.append(f'<rect x="{bx:.2f}" y="{by}" width="{cw + 0.3:.2f}" height="6" fill="{pal["levels"][lv[c]]}" class="f a{k}"/>')
+        bx += cw
     for j in reversed(range(nseg)):
-        s = CS - min(5, j * 0.2)
+        s = STEP - 1 - min(5, j * 0.18)
         o = (CS - s) / 2
         if j >= 3:
             p = 100 * born[j] / (n - 1)
