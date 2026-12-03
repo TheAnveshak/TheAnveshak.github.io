@@ -8,37 +8,36 @@
 - when: "2023 – 2027"
   kind: flagship
   line: chem
-  title: "ict mumbai"
-  where: "b.chem.e with research"
+  title: "JOined ICT mumbai"
+  where: "BChemEngg"
   lines:
-    - "came for chemical engineering, stayed for the maths underneath it"
-    - "received selfless mentorship from Prof. Dalvi, Prof. Patwardhan, Prof. Mathpati and Prof. Yadav"
-    - "air 76 in gate ch, air 370 in gate xe, three nptel silvers, etc."
+    - "received selfless mentorship from Prof Dalvi, Patwardhan, Mathpati and Yadav"
+    - "AIR 76 in GATE Chem Engg, AIR 370 in Engg Sci, three nptel silvers, etc."
   link: /cv/
   link_text: "cv"
 
 - when: "2024 – 2027"
   kind: flagship
   line: ml
-  title: "ict mumbai"
+  title: "ICT Mumbai"
   where: "minor, ai & ml"
   lines:
     - "the minor was the excuse; mostly maths that wasn't on any syllabus"
-    - "more selfless mentorship, especially from Prof. Ajit Kumar, Prof. Vikram Aithal and Prof. Bhowmick"
+    - "more selfless mentorship, especially from prof Ajit Kumar, Aithal and Bhowmick"
 
 - when: "sem 3 & 5"
   kind: course
   line: chem
   title: "thermodynamics, chem engg thermodynamics"
-  where: "Prof. A. W. Patwardhan"
-  note: "phase properties → separations → modelling them. no black boxes."
+  where: "Prof AWPatwardhan"
+  note: "phase properties -> separations -> modelling them. thanks to him no (/reduced) black boxes; towards next stop - stats thermo."
 
 - when: "sem 3"
   kind: course
   line: math
-  title: "optimization techniques"
+  title: "optimization techniques (pg)"
   where: "Prof. Ajit Kumar"
-  note: "direct search, heuristics, newton, quasi-newton, dynamics, lps. a lot of what came later started here."
+  note: "a pg course, taken in sem 3. direct search to newton, quasi-newton, lps. mostly it gave me the language: 'optimal' and 'efficient' are hollow words until you say over what, in which space, under which constraints. how i talk engineering got polished here."
 
 - when: "2024"   # check this date
   kind: flagship
