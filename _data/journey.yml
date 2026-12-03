@@ -21,7 +21,7 @@
   line: cfd
   title: "Multiphase CFD"
   where: "ICT Mumbai, with Prof. Ashwin W. Patwardhan"
-  note: "Spent 7 months studying fluid mechanics and CFD from books and trying it hands-on in OpenFOAM. It was harder than it looked. Chinmay and Adwait sir mentored me through it, and AWP sir was patient with me."
+  note: "Spent 7 months studying fluid mechanics and CFD from books and trying it hands-on in OpenFOAM. Looking back and connecting the dots it looks easy now; it was not, but I was there to enjoy it. Chinmay and Adwait sir mentored me through it, and AWP sir was patient with me."
   image: /images/drop_streamlines.png
   link: /posts/2025/07/toluene-drop-vof/
   link_text: "The toluene drop"
