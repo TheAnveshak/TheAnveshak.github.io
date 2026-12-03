@@ -15,3 +15,18 @@ I want something where I will have a steep learning curve. At the moment, I am s
 Much of my work so far has moved between CFD, distributed control, scientific machine learning, and chemical engineering research. The subjects have changed; the part I enjoy has remained fairly constant: thinking through a system, figuring out what the mathematics is saying, and then seeing whether computation agrees.
 
 Most of the time, a pen, some paper, and a terminal are enough to keep me occupied.
+
+<div class="gh-snake">
+  <p class="gh-snake__caption">The past year on <a href="https://github.com/TheAnveshak">GitHub</a></p>
+  <img class="gh-snake__light" src="https://raw.githubusercontent.com/TheAnveshak/TheAnveshak.github.io/output/github-snake.svg" alt="Snake eating my GitHub contribution graph" loading="lazy">
+  <img class="gh-snake__dark" src="https://raw.githubusercontent.com/TheAnveshak/TheAnveshak.github.io/output/github-snake-dark.svg" alt="Snake eating my GitHub contribution graph" loading="lazy">
+</div>
+
+<style>
+  .gh-snake { margin-top: 2.5em; }
+  .gh-snake__caption { font-size: 0.8em; opacity: 0.7; margin-bottom: 0.4em; }
+  .gh-snake img { width: 100%; height: auto; }
+  .gh-snake__dark { display: none; }
+  html[data-theme="dark"] .gh-snake__light { display: none; }
+  html[data-theme="dark"] .gh-snake__dark { display: block; }
+</style>
