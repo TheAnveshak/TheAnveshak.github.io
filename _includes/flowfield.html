@@ -1,0 +1,90 @@
+<canvas class="ff" aria-hidden="true"></canvas>
+<style>
+  .page__content { position: relative; isolation: isolate; }
+  .ff { position: absolute; inset: -1.5em -2.5em; width: calc(100% + 5em); height: calc(100% + 3em);
+    z-index: -1; pointer-events: none; opacity: .55;
+    -webkit-mask-image: radial-gradient(ellipse at 55% 50%, #000 35%, transparent 80%);
+            mask-image: radial-gradient(ellipse at 55% 50%, #000 35%, transparent 80%); }
+</style>
+<script>
+(function () {
+  var cv = document.querySelector(".ff"), ctx = cv.getContext("2d");
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var W, H, dpr, L, b, rc, U, Uv, G, ps, t = 0, colour, run = true;
+
+  function pick() { colour = document.documentElement.getAttribute("data-theme") === "dark" ? "127,214,230" : "47,127,147"; }
+
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    L = Math.max(W / 3.2, 160); b = 0.281 * L; rc = 0.2 * L;
+    U = 38; Uv = 0.8 * U; G = 2 * Math.PI * rc * 1.9 * U;
+    var n = Math.min(650, Math.round(W * H / 1700));
+    ps = []; for (var i = 0; i < n; i++) ps.push(spawn(true));
+  }
+
+  function spawn(anywhere) {
+    return { x: anywhere ? Math.random() * W : -5 * Math.random(), y: Math.random() * H, age: 0, life: 120 + Math.random() * 220 };
+  }
+
+  function vortices() {
+    var v = [], shift = (Uv * t) % (2 * L);
+    for (var k = -2; k * L < W + 2 * L; k++) {
+      var x = k * L + shift, up = (k % 2 === 0);
+      v.push([x, H / 2 + (up ? -b : b) / 2, up ? -G : G]);
+    }
+    return v;
+  }
+
+  function vel(x, y, v) {
+    var u = U, w = 0;
+    for (var i = 0; i < v.length; i++) {
+      var dx = x - v[i][0], dy = y - v[i][1], r2 = dx * dx + dy * dy + 1e-6;
+      var s = v[i][2] / (2 * Math.PI * r2) * (1 - Math.exp(-r2 / (rc * rc)));
+      u -= s * dy; w += s * dx;
+    }
+    return [u, w];
+  }
+
+  function step(dt) {
+    t += dt;
+    var v = vortices();
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "rgba(0,0,0,0.022)";
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.strokeStyle = "rgba(" + colour + ",0.5)";
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    for (var i = 0; i < ps.length; i++) {
+      var p = ps[i], a = vel(p.x, p.y, v);
+      var nx = p.x + a[0] * dt, ny = p.y + a[1] * dt;
+      p.age += 1;
+      if (nx > W + 5 || ny < -5 || ny > H + 5 || p.age > p.life) { ps[i] = spawn(Math.random() < 0.85); continue; }
+      ctx.moveTo(p.x, p.y); ctx.lineTo(nx, ny);
+      p.x = nx; p.y = ny;
+    }
+    ctx.stroke();
+  }
+
+  var last;
+  function frame(now) {
+    if (run && !document.hidden) step(Math.min(((now - (last || now)) / 1000) || 1 / 60, 1 / 30));
+    last = now;
+    requestAnimationFrame(frame);
+  }
+
+  function settle() { for (var i = 0; i < 240; i++) step(1 / 60); }
+  pick(); size();
+  new MutationObserver(pick).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  new ResizeObserver(function () {
+    if (cv.clientWidth === W && cv.clientHeight === H) return;
+    clearTimeout(cv._r); cv._r = setTimeout(function () { size(); if (still) settle(); }, 120);
+  }).observe(cv);
+  if (still) { settle(); return; }
+  new IntersectionObserver(function (e) { run = e[0].isIntersecting; }).observe(cv);
+  requestAnimationFrame(frame);
+})();
+</script>
