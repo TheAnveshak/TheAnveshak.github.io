@@ -1,0 +1,52 @@
+<nav class="ptoc" aria-label="On this page" hidden>
+  <p class="ptoc__head">On this page</p>
+  <ol class="ptoc__list"></ol>
+</nav>
+<style>
+  .ptoc { position: fixed; top: 7.5em; width: 210px; max-height: calc(100vh - 10em); overflow-y: auto;
+    font-size: .68em; line-height: 1.45; z-index: 5; }
+  .ptoc__head { margin: 0 0 .6em; font-size: .85em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--global-text-color-light, #888); }
+  .ptoc__list { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--global-border-color); }
+  .ptoc__list li { margin: 0; }
+  .ptoc__list a { display: block; padding: .28em 0 .28em .9em; margin-left: -2px; border-left: 2px solid transparent;
+    color: var(--global-text-color-light, #888); text-decoration: none; transition: color .15s, border-color .15s; }
+  .ptoc__list .ptoc--h3 a { padding-left: 1.8em; font-size: .94em; }
+  .ptoc__list a:hover { color: var(--global-text-color); }
+  .ptoc__list a.is-on { color: var(--global-link-color, #52adc8); border-left-color: var(--global-link-color, #52adc8); font-weight: 600; }
+</style>
+<script>
+(function () {
+  var nav = document.querySelector(".ptoc"), list = nav.querySelector(".ptoc__list");
+  var body = document.querySelector(".page__content"), art = document.querySelector("article.page");
+  if (!body || !art) return;
+  var hs = Array.prototype.filter.call(body.querySelectorAll("h2, h3"), function (h) { return h.id; });
+  if (hs.length < 2) return;
+
+  var links = hs.map(function (h) {
+    var li = document.createElement("li"), a = document.createElement("a");
+    li.className = "ptoc--" + h.tagName.toLowerCase();
+    a.href = "#" + h.id;
+    a.textContent = h.textContent.replace(/^\s*[\d.]+\s+/, "");
+    li.appendChild(a); list.appendChild(li);
+    return a;
+  });
+
+  function place() {
+    var right = body.getBoundingClientRect().right + 40, room = window.innerWidth - right - 24;
+    nav.hidden = room < 170;
+    nav.style.left = right + "px";
+    nav.style.width = Math.min(230, room) + "px";
+  }
+
+  function spy() {
+    var k = 0, line = window.innerHeight * 0.3;
+    for (var i = 0; i < hs.length; i++) if (hs[i].getBoundingClientRect().top <= line) k = i;
+    links.forEach(function (a, i) { a.classList.toggle("is-on", i === k); });
+  }
+
+  place(); spy();
+  window.addEventListener("resize", place);
+  window.addEventListener("scroll", spy, { passive: true });
+})();
+</script>
