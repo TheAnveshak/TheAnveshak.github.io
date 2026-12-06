@@ -31,7 +31,7 @@
   line: math
   title: "optimization techniques"
   where: "Prof Ajit Kumar"
-  note: "took the pg course early. direct search to quasi-newton to dynamics & lps. Walked in with adjectives, walked out with constraints and ruined casual conversation about 'good designs' forever."
+  note: "took the PG course early. direct search to quasi-newton to dynamics & lps. Ruined casual conversation about 'good designs' forever."
 
 - when: "2024"   # check this date
   kind: flagship
@@ -40,7 +40,7 @@
   where: "with Prof. Vikram Aithal"
   lines:
     - "2 sems of finite fields, rings, number theory; coded RSA and ECC from scratch"
-    - "cookedup our own encryption scheme with Prathamesh and Abi (the arguing was the best part)"
+    - "cookedup our own encryption scheme (kudos to Prathamesh and Abi)"
     - "Vikram sir taught me to ask better questions, mostly by not letting me stop at the first one"
   link: /posts/2026/01/vortex-codathon/
   link_text: "resurfaced in codathon"
@@ -51,8 +51,8 @@
   title: "multiphase CFD"
   where: "ICT mumbai, with Prof. Ashwin Patwardhan"
   lines:
-    - "7 months of studying fluid mechanics and numerical methods from books first. looks easy looking back; it was not, but i was there to enjoy it"
-    - "mentored by Chinmay and Adwait; AWP sir was patient with me throughout ;)"
+    - "7 months of studying fluid mechanics and numerical methods from books first. Looks easy looking back; it was not, but i was there to enjoy it"
+    - "Mentored by Chinmay and Adwait; AWP sir was patient with me throughout ;)"
   image: /images/drop_streamlines.png
   link: /posts/2025/07/toluene-drop-vof/
   link_text: "a toluene drop"
@@ -69,7 +69,7 @@
   line: chem
   title: "biochemical engg, chemical process development"
   where: "Prof. VG Gaikar"
-  note: "all of chem engg compressed into two courses, kinetics to multiphase reactor design."
+  note: "all of chem engg compressed into two courses, kinetics to multiphase reactor design in BioChemEngg and Process synthesis in CPD."
 
 - when: "2026 – 2027"   # check this date
   kind: flagship
@@ -78,7 +78,7 @@
   where: "with Prof. Ganapati D. Yadav"
   lines:
     - "CO2 -> light olefins, one-pot bifunctional catalysis"
-    - "showered with wisdom by the one and only GDY"
+    - "showered with wisdom by the one and only Prof. GDY"
 
 - when: "sept 2025 – now"
   kind: flagship
