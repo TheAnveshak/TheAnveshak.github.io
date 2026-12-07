@@ -38,8 +38,9 @@ Applied Mathematics, Process Systems Engineering, Fluid Mechanics, Scientific ML
 
 ## Research Experience
 
-**Indian Institute of Technology (IIT), Bombay** <span style="float: right; color: #777;">May 2026 -- Present</span>  
-*Graph Decomposition for Fault-Tolerant Distributed MPC*  
+<div class="cv-entry"><span class="cv-proj">Graph Decomposition for Fault-Tolerant Distributed MPC</span><span class="cv-date">May 2026 – Present</span></div>
+<div class="cv-inst">Indian Institute of Technology (IIT), Bombay</div>
+
 *Advisor: Prof. Sujit Jogwar, Associate Professor, Department of Chemical Engineering, IIT Bombay*
 
 * Developed a decomposition framework of integrated plants to synthesize robust control systems.
@@ -48,8 +49,9 @@ Applied Mathematics, Process Systems Engineering, Fluid Mechanics, Scientific ML
 
 <br>
 
-**Institute of Chemical Technology (ICT), Mumbai** <span style="float: right; color: #777;">Sept 2025 -- Present</span>  
-*Adaptive Neural Surrogates & Inverse Optimization for Dynamical Systems*  
+<div class="cv-entry"><span class="cv-proj">Adaptive Neural Surrogates &amp; Inverse Optimization for Dynamical Systems</span><span class="cv-date">Sept 2025 – Present</span></div>
+<div class="cv-inst">Institute of Chemical Technology (ICT), Mumbai</div>
+
 *Advisors: Dr. Shailesh Kumar, Chief Data Scientist, Centre of Excellence in AI/ML, Jio Platforms*  
 *& Prof. Ajit Kumar, Professor & Head, Department of Mathematics, ICT Mumbai*
 
@@ -59,8 +61,9 @@ Applied Mathematics, Process Systems Engineering, Fluid Mechanics, Scientific ML
 
 <br>
 
-**Institute of Chemical Technology (ICT), Mumbai** <span style="float: right; color: #777;">Dec 2024 -- July 2025</span>  
-*Multiphase CFD*  
+<div class="cv-entry"><span class="cv-proj">Multiphase CFD</span><span class="cv-date">Dec 2024 – July 2025</span></div>
+<div class="cv-inst">Institute of Chemical Technology (ICT), Mumbai</div>
+
 *Advisor: Prof. Ashwin W. Patwardhan, Senior Professor, Department of Chemical Engineering, ICT Mumbai*
 
 * Studied fluid mechanics, turbulence modeling and CFD for incompressible single- and multiphase systems, and performed numerical simulations using OpenFOAM.
@@ -77,8 +80,9 @@ Applied Mathematics, Process Systems Engineering, Fluid Mechanics, Scientific ML
 
 <br>
 
-**Gas-Inducing Impeller Design Competition (1st Place)** <span style="float: right; color: #777;">Jan 2026</span>  
-*Tinkerer's Lab, ICT Mumbai*
+<div class="cv-entry"><span class="cv-proj">Gas-Inducing Impeller Design Competition (1st Place)</span><span class="cv-date">Jan 2026</span></div>
+<div class="cv-inst">Tinkerer's Lab, ICT Mumbai</div>
+
 * Secured 1st place among 7 teams; designed and fabricated a 92 mm literature-derived gas-inducing impeller (CAD, 3D printing, laser cutting).
 * Achieved gas induction onset at \\(N_{cg} = 368\text{ rpm}\\) and solid suspension (\\(d_p \approx 2\text{--}3\text{ mm}\\)) at \\(500\text{ rpm}\\), delivering a mass-transfer-to-power efficiency of \\(1.02 \times 10^{-5}\text{ mol L}^{-1}\text{ s}^{-1}\text{ W}^{-1}\\) (1.8× over runner-up) and an average \\(\text{CO}_2\\)--NaOH mass transfer rate of \\(1.26 \times 10^{-3}\text{ mol L}^{-1}\text{ s}^{-1}\\) at 123 W.
 
@@ -86,9 +90,13 @@ Applied Mathematics, Process Systems Engineering, Fluid Mechanics, Scientific ML
 
 ## Skills
 
-* **Programming:** Python (`PyTorch`, `NumPy`, `SciPy`, `CasADi`), C++
-* **Scientific Computing:** Numerical Methods, Neural Networks, Computational Fluid Dynamics, High Performance Computing
-* **Tools:** OpenFOAM, Linux, Bash, Git, LaTeX, DWSIM, Simulink
+* **Programming:** Python (`PyTorch`, `NumPy`, `SciPy`, `CasADi`), C++; working knowledge of Julia, SageMath and R
+* **High Performance Computing:** MPI, OpenMP, Numba, CuPy
+* **Scientific Computing:** Numerical methods, neural surrogates and PINNs, Computational Fluid Dynamics (VOF), nonlinear optimization and model predictive control (`CasADi`, `IPOPT`), dynamical systems
+* **Process Engineering:** Process simulation (DWSIM, Simulink), reactor design, plant design (PFD, material and energy balances)
+* **Experimental:** GC and HPLC analysis, TGA characterization, catalyst synthesis and characterization
+* **Tools:** OpenFOAM, Linux, Bash, Git, LaTeX, Jupyter, Pluto.jl
+* **Coursework:** Optimization Techniques (PG), Process Control, Multiphase Reaction Engineering, Chemical Process Development, Biochemical Engineering, Transport Phenomena, Thermodynamics, Mathematical Modeling, Data Analytics and Machine Learning
 
 ---
 
@@ -105,6 +113,28 @@ Applied Mathematics, Process Systems Engineering, Fluid Mechanics, Scientific ML
 
 ## Extra-Curricular Activities
 
-**Codathon — Vortex 13.0 Tech Fest** <span style="float: right; color: #777;">Jan 2026</span>  
-*ICT Mumbai*
+<div class="cv-entry"><span class="cv-proj">Codathon — Vortex 13.0 Tech Fest</span><span class="cv-date">Jan 2026</span></div>
+<div class="cv-inst">ICT Mumbai</div>
+
 * Designed the problem statement, coordinated evaluation and logistics for the coding competition.
+
+---
+
+## Online Courses (NPTEL)
+
+* **Elite + Silver:** High Performance Scientific Computing <span class="cv-when">Jan–Apr 2025</span>
+* **Elite + Silver:** Practical High-Performance Computing <span class="cv-when">Jan–Apr 2025</span>
+* **Elite + Silver:** Python for Data Science <span class="cv-when">Jan–Feb 2025</span>
+* **Elite:** Computational Fluid Dynamics <span class="cv-when">Jul–Oct 2024</span>
+* **Elite:** Advanced Thermodynamics and Molecular Simulations <span class="cv-when">Jan–Apr 2025</span>
+* **Elite:** Statistical Thermodynamics for Engineers <span class="cv-when">Jan–Apr 2025</span>
+* **Elite:** Nonlinear Dynamical Systems and Control <span class="cv-when">Jul–Oct 2026</span>
+* **Elite:** Design and Analysis of Algorithms <span class="cv-when">Jul–Sep 2026</span>
+
+<style>
+  .cv-entry { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; margin-top: .4em; }
+  .cv-proj { font-weight: 700; font-size: 1.08em; color: var(--global-link-color, #52adc8); }
+  .cv-date, .cv-when { color: #888; font-size: .85em; white-space: nowrap; }
+  .cv-when { float: right; }
+  .cv-inst { font-weight: 600; font-size: .9em; margin-bottom: .15em; }
+</style>
