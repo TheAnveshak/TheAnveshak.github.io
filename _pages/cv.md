@@ -74,8 +74,8 @@ Applied Mathematics, Process Systems Engineering, Fluid Mechanics, Scientific ML
 ## Academic Achievements
 
 * **GATE 2026 (Graduate Aptitude Test in Engineering):**
-  * **AIR 76** in Chemical Engineering (CH), among 14,070 ChemE candidates across India.
-  * **AIR 370** in Engineering Sciences (XE: Engineering Mathematics, Fluid Mechanics, Thermodynamics).
+  * <span class="cv-proj">AIR 76</span> in Chemical Engineering (CH), among 14,070 ChemE candidates across India.
+  * <span class="cv-proj">AIR 370</span> in Engineering Sciences (XE: Engineering Mathematics, Fluid Mechanics, Thermodynamics).
 * **iGEM Competition 2025:** Team member (modelling); translated and implemented the Belov et al. DSB-repair model in Python. Team won Gold.
 
 <br>
