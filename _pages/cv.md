@@ -106,6 +106,7 @@ Applied Mathematics, Process Systems Engineering, Fluid Mechanics, Scientific ML
 * **Plant Design:** Designing a 20 TPA plant for vitamin B12 (cyanocobalamin) via aerobic fed-batch fermentation of *P. denitrificans*: market-based capacity sizing, route and microbe selection, and site selection. Completed fermentation kinetics, broth property estimation, PFD, and material & energy balances for a 38-fermenter staggered train.
 * **Cryptography:** Designed and implemented an original cryptographic encoding-decoding scheme inspired by Hamming codes. Implemented RSA and Elliptic Curve Cryptography (ECC) in Python, exploring their number-theoretic and geometric foundations, the Discrete Logarithm Problem (DLP), and Diffie--Hellman and ElGamal key-exchange protocols.
 * **Thermodynamics:** Built a Python program for TAC minimization vs. operating pressure for a binary distillation column, using NRTL-regressed VLE data.
+* **Dynamical Systems:** Developed Julia simulations in Pluto.jl for [visualization and analysis of discrete-time dynamical systems]({{ base_path }}/posts/2026/09/logistic-map/).
 * **Data Analytics & ML:** Performed exploratory data analysis and regression-based modelling of geospatial temperature data for climate trend analysis. Conducted statistical and spatial analysis of geochemical data using unsupervised learning techniques.
 * **Optimization:** Implementation of direct search methods using SageMath. Implementation and benchmarking of the L-BFGS method in Python.
 
