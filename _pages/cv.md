@@ -96,7 +96,7 @@ Applied Mathematics, Process Systems Engineering, Fluid Mechanics, Scientific ML
 * **Process Engineering:** Process simulation (DWSIM, Simulink), reactor design, plant design (PFD, material and energy balances)
 * **Experimental:** GC and HPLC analysis, TGA characterization, catalyst synthesis and characterization
 * **Tools:** OpenFOAM, Linux, Bash, Git, LaTeX, Jupyter, Pluto.jl
-* **Coursework:** Optimization Techniques (PG), Process Control, Multiphase Reaction Engineering, Chemical Process Development, Biochemical Engineering, Transport Phenomena, Thermodynamics, Mathematical Modeling, Data Analytics and Machine Learning
+* **Coursework:** Optimization Techniques (PG), Process Control, Multiphase Reaction Engineering, Industrial Flow Technology, Mathematical Methods in Chemical Engineering, Chemical Process Development, Biochemical Engineering, Transport Phenomena, Thermodynamics, Mathematical Modeling, Data Analytics and Machine Learning
 
 ---
 

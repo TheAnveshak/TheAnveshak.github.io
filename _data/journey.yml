@@ -1,4 +1,4 @@
-- when: "2023 – 2027"
+- when: "2023 - 2027"
   kind: flagship
   line: chem
   title: "Joined ICT Mumbai"
@@ -10,7 +10,7 @@
   link: /cv/
   link_text: "cv"
 
-- when: "2024 – 2027"
+- when: "2024 - 2027"
   kind: flagship
   line: ml
   title: "ICT Mumbai"
@@ -45,7 +45,7 @@
   link: /posts/2026/01/vortex-codathon/
   link_text: "resurfaced in codathon"
 
-- when: "Dec 2024 – jul 2025"
+- when: "Dec 2024 - jul 2025"
   kind: flagship
   line: cfd
   title: "multiphase CFD"
@@ -71,7 +71,7 @@
   where: "Prof. VG Gaikar"
   note: "all of chem engg compressed into two courses, kinetics to multiphase reactor design in BioChemEngg and Process synthesis in CPD."
 
-- when: "2026 – 2027"   # check this date
+- when: "2025 - 2027"  
   kind: flagship
   line: chem
   title: "Research thesis"
@@ -80,7 +80,7 @@
     - "CO2 -> light olefins, one-pot bifunctional catalysis"
     - "showered with wisdom by the one and only Prof. GDY"
 
-- when: "sept 2025 – now"
+- when: "sept 2025 - now"
   kind: flagship
   line: ml
   title: "neural surrogates & inverse optimization"
@@ -101,7 +101,7 @@
 - when: "Jan 2026"
   line: math
   title: "Vortex codathon"
-  where: "problem setter"
+  where: "problem setter and event head"
   lines:
     - "wrote the problems"
     - "banned the libraries and builtin operators in round 1, allowed all of them in round 2 (harder)"
@@ -128,7 +128,7 @@
   - "learned the genesis of the correlations from JBJ himself, then why they hold from fundamentals. Rare to get both from the source."
   - "learnt concentration of mind and that I know nothing. (his words to begin with)"
 
-- when: "May 2026 – now"
+- when: "May 2026 - now"
   kind: flagship
   line: control
   title: "IIT Bombay"
@@ -137,15 +137,15 @@
     - "surveying and rtying out different overlapping decomposition techniques for dense graphs - like recycle coupled processes"
     - "compared with our new method, Cooperative and noncooperative methods - CMPC and decentralized MPC"
 
-- when: "2026"
+- when: "Sem 7"
   line: cfd
   title: "seminar"
-  where: "countercurrent liquid–liquid contactors, with Prof. VH Dalvi"
+  where: "countercurrent liquid-liquid contactors, with Prof. VH Dalvi"
   lines:
     - "drop size, holdup, slip, flooding across five column types, all through one lens: local energy dissipation"
     - "met Dalvi sir ~every week and survived his questions; came out reading papers and making notes very differently"
 
-- when: "2026 – 2027"   # check this date
+- when: "sem 7 & 8"   # check this date
   line: chem
   title: "home paper"
   where: "plant design, vitamin B12, with Prof. CS Mathpati"
