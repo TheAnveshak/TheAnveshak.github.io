@@ -29,6 +29,9 @@ main:
     
   - title: "CV"
     url: /cv/
+
+  - title: "Hot Takes"
+    url: /hot-takes/
     
   # - title: "CV"
   #   url: /cv-json/
