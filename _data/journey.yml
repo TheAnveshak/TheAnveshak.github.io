@@ -24,14 +24,15 @@
   line: chem
   title: "Thermodynamics, chem engg thermodynamics"
   where: "Prof AWPatwardhan"
-  note: "phase properties -> separations -> modelling them. thanks to him no (/reduced) black boxes; towards next stop - stats thermo."
+  note: "phase properties -> separations -> modelling them. thanks to him no (/reduced) black boxes; towards next stop - stats thermo. <a href='https://github.com/TheAnveshak/chemical-engineering-computation/tree/main/ThermoDynamics'>notebooks</a>"
+
 
 - when: "sem 3"
   kind: course
   line: math
   title: "optimization techniques"
   where: "Prof Ajit Kumar"
-  note: "took the PG course early. direct search to quasi-newton to dynamics & lps. Ruined casual conversation about 'good designs' forever."
+  note: "took the PG course early. direct search to quasi-newton to dynamics & lps. Ruined casual conversation about 'good designs' forever. <a href='https://github.com/TheAnveshak/mathematical-optimization-methods/tree/main/FOLDER'>worked out</a>"
 
 - when: "2024"   # check this date
   kind: flagship
@@ -39,7 +40,7 @@
   title: "Cryptography"
   where: "with Prof. Vikram Aithal"
   lines:
-    - "2 sems of finite fields, rings, number theory; coded RSA and ECC from scratch"
+    - "2 sems of finite fields, rings, number theory; coded RSA and ECC from scratch (<a href='https://github.com/TheAnveshak/mathematical-optimization-methods/tree/main/FOLDER'>code</a>)"
     - "cookedup our own encryption scheme (kudos to Prathamesh and Abi)"
     - "Vikram sir taught me to ask better questions, mostly by not letting me stop at the first one"
   link: /posts/2026/01/vortex-codathon/
@@ -62,14 +63,14 @@
   line: control
   title: "process control"
   where: "Prof. VG Gaikar"
-  note: "laplace domain, poles, stability, ZN, feedforward, ratio, decoupling. rigorous. why dmpc later felt familiar."
+  note: "laplace domain, poles, stability, ZN, feedforward, ratio, decoupling. rigorous. why dmpc later felt familiar. <a href='https://github.com/TheAnveshak/chemical-engineering-computation/tree/main/Chemical_Process_Control'>simulated</a>"
 
 - when: "sem 4 & 6"
   kind: course
   line: chem
   title: "biochemical engg, chemical process development"
   where: "Prof. VG Gaikar"
-  note: "all of chem engg compressed into two courses, kinetics to multiphase reactor design in BioChemEngg and Process synthesis in CPD."
+  note: "all of chem engg compressed into two courses, kinetics to multiphase reactor design in BioChemEngg and Process synthesis in CPD. <a href='https://github.com/TheAnveshak/chemical-engineering-computation/tree/main/BiochemicalEngineering'>code</a>"
 
 - when: "2025 - 2027"  
   kind: flagship
@@ -89,6 +90,8 @@
     - "came straight out of optimization techniques; Ajit sir offered it to me and has been patient with it since"
     - "teach a network the plant, then steer the plant through the network: ml-based predictive control, built from the ground up"
     - "Dhavall's newton trick, my pseudo-inverse; Shailesh sir's IP to begin with"
+  link: https://github.com/TheAnveshak
+  link_text: "manuscript in the making | code being polished"
 
 - when: "Oct 2025"
   line: ml
@@ -136,6 +139,8 @@
   lines:
     - "surveying and rtying out different overlapping decomposition techniques for dense graphs - like recycle coupled processes"
     - "compared with our new method, Cooperative and noncooperative methods - CMPC and decentralized MPC"
+  link: https://github.com/TheAnveshak
+  link_text: "manuscript in prep | code goes public with the paper"
 
 - when: "Sem 7"
   line: cfd
