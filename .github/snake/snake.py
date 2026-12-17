@@ -4,15 +4,15 @@ from datetime import datetime, timedelta, timezone, date
 LOGIN = os.environ.get("LOGIN", "TheAnveshak")
 TOKEN = os.environ.get("GITHUB_TOKEN")
 DAYS = int(os.environ.get("DAYS", "548"))
-GROW = 25
+GROW = 9
 HOLD = 32
 
 CS, GAP, PAD, TOP = 11, 3, 10, 44
 STEP = CS + GAP
 
 PALETTES = {
-    "": dict(empty="#ebedf0", levels=["#9be9a8", "#40c463", "#30a14e", "#216e39"], snake="#7b2cbf", text="#57606a"),
-    "-dark": dict(empty="rgba(255,255,255,0.07)", levels=["#1f6f43", "#2ea043", "#3fb950", "#7ee787"], snake="#d2a8ff", text="#aab4be"),
+    "": dict(empty="#ebedf0", levels=["#9be9a8", "#40c463", "#30a14e", "#216e39"], snake=("#3c096c", "#d8b4fe"), text="#57606a"),
+    "-dark": dict(empty="rgba(255,255,255,0.07)", levels=["#1f6f43", "#2ea043", "#3fb950", "#7ee787"], snake=("#7b2cbf", "#ead7ff"), text="#aab4be"),
 }
 
 QUERY = """query($login:String!,$from:DateTime!,$to:DateTime!){user(login:$login){
@@ -63,9 +63,36 @@ def levels(cells):
     return {c: sum(v > t for t in q) for c, v in cells.items() if v}
 
 
+def dist(a, b):
+    return abs(a[0] - b[0]) + abs(a[1] - b[1])
+
+
+def tour(start, food):  # nearest neighbour, then 2-opt and single-cell moves, so nothing is left behind
+    t, left = [start], set(food)
+    while left:
+        t.append(min(left, key=lambda c: (dist(t[-1], c), c)))
+        left.remove(t[-1])
+    length = lambda p: sum(map(dist, p, p[1:]))
+    best, better = length(t), True
+    while better:
+        better = False
+        for i in range(1, len(t)):
+            for j in range(1, len(t)):
+                for new in (t[:i] + t[i:j + 1][::-1] + t[j + 1:], t[:i] + t[i + 1:j + 1] + [t[i]] + t[max(i, j) + 1:]):
+                    if len(new) == len(t) and length(new) < best:
+                        t, best, better = new, length(new), True
+    return t[1:]
+
+
 def path(cells, ncols):
     food = {c for c, v in cells.items() if v}
-    pos, steps, eaten = (-2, 0), [(-2, 0)], []
+    pos, steps, eaten = (-2, 3), [(-2, 3)], []
+    x = 0.31
+
+    def chaos():  # logistic map, deterministic but never settles
+        nonlocal x
+        x = 3.99 * x * (1 - x)
+        return x
 
     def move(p):
         steps.append(p)
@@ -74,17 +101,21 @@ def path(cells, ncols):
             eaten.append((len(steps) - 1, p))
         return p
 
-    while food:
-        tgt = min(food, key=lambda c: (c[0] // 3, abs(c[0] - pos[0]) + abs(c[1] - pos[1]), c[1]))
-        while pos != tgt:
-            if pos[0] != tgt[0]:
-                pos = move((pos[0] + (1 if tgt[0] > pos[0] else -1), pos[1]))
+    for tgt in tour(pos, food):
+        while pos != tgt and tgt in food:
+            dx, dy = tgt[0] - pos[0], tgt[1] - pos[1]
+            if chaos() * (abs(dx) + abs(dy)) < abs(dx):
+                pos = move((pos[0] + (1 if dx > 0 else -1), pos[1]))
             else:
-                pos = move((pos[0], pos[1] + (1 if tgt[1] > pos[1] else -1)))
+                pos = move((pos[0], pos[1] + (1 if dy > 0 else -1)))
     while pos[0] < ncols + 2:
         pos = move((pos[0] + 1, pos[1]))
     steps += [pos] * HOLD
     return steps, eaten
+
+
+def mix(a, b, t):
+    return "#" + "".join(f"{round(int(a[i:i + 2], 16) * (1 - t) + int(b[i:i + 2], 16) * t):02x}" for i in (1, 3, 5))
 
 
 def xy(c):
@@ -144,14 +175,14 @@ def render(cells, origin, pal):
         body.append(f'<rect x="{bx:.2f}" y="{by}" width="{cw + 0.3:.2f}" height="6" fill="{pal["levels"][lv[c]]}" class="f a{k}"/>')
         bx += cw
     for j in reversed(range(nseg)):
-        s = STEP - 1 - min(5, j * 0.18)
+        s = STEP - 1 - min(5, j * 0.4)
         o = (CS - s) / 2
         if j >= 3:
             p = 100 * born[j] / (n - 1)
             css.append(f"@keyframes b{j}{{0%,{p:.3f}%{{opacity:0}}{p + 0.01:.3f}%,100%{{opacity:1}}}}.b{j}{{animation-name:b{j}}}")
         cls = f' class="g b{j}"' if j >= 3 else ""
         body.append(f'<g class="s" style="animation-delay:{j * dt:.3f}s"><rect x="{o:.2f}" y="{o:.2f}" width="{s:.2f}" height="{s:.2f}" '
-                    f'rx="{s * 0.35:.2f}" fill="{pal["snake"]}"{cls}/></g>')
+                    f'rx="{s * 0.35:.2f}" fill="{mix(*pal["snake"], j / (nseg - 1))}"{cls}/></g>')
 
     style = f"text{{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}}.t{{fill:{pal['text']}}}" + "".join(css)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">'
