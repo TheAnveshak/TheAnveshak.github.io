@@ -155,7 +155,7 @@
   title: "COLD'26 winter school"
   where: "CCSD, IIT Madras"
   lines:
-    - "mentorship and discussions on complexity and optimisation with profs Anubhab Roy, Ganga Prasath, Danny Raj and Kannabiran, and with Shivam Agarwal"
+    - "mentorship and discussions on complexity, dynamics, and optimisation with profs Anubhab Roy, Ganga Prasath, Danny Raj and Kannabiran, and with Shivam Agarwal"
   link: /posts/2026/12/cold26/
   link_text: "blog"
 
@@ -172,7 +172,7 @@
   line: control
   now: true
   title: "next: phd"
-  where: "process systems · fluid mechanics · scientific ml"
+  where: "process systems, fluid mechanics, scientific ml"
   lines:
     - "Applications are out. Will update this line, hopefully soon, hopefully smugly"
   link: /cv/
